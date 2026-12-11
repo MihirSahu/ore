@@ -1,0 +1,22 @@
+# systemd unit for Ore on a Linux server. Installed by scripts/server-setup.sh.
+[Unit]
+Description=Ore
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ore
+Environment=NODE_ENV=production
+Environment=DO_NOT_TRACK=1
+Environment=PATH=/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Next itself is the main process (not pnpm), so a restart stops the server.
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -p 4000
+Restart=on-failure
+RestartSec=3
+# Stop only Ore's server on restart; the project VMs (QEMU, started by Ore)
+# keep running.
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
