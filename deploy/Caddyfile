@@ -24,6 +24,10 @@ https:// {
 	}
 	forward_auth 127.0.0.1:4000 {
 		uri /api/preview-access
+		# The check is a plain GET: don't pass on a WebSocket upgrade (the
+		# preview's hot reload), or Ore's server drops the connection.
+		header_up -Connection
+		header_up -Upgrade
 	}
 	map {host} {preview_port} {
 		~^p(\d+)\. "${1}"

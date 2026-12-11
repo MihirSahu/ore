@@ -128,3 +128,37 @@
     @apply font-sans;
   }
 }
+/* Landing page: the product shot plays its build once, step by step.
+   With reduced motion everything shows in its finished state. */
+@keyframes ore-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ore-out {
+  to {
+    opacity: 0;
+  }
+}
+@layer utilities {
+  .ore-in {
+    animation: ore-in 0.5s ease-out both;
+  }
+  .ore-out {
+    animation: ore-out 0.2s ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ore-in {
+    animation: none;
+  }
+  .ore-out {
+    animation: none;
+    opacity: 0;
+  }
+}
